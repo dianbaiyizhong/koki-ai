@@ -1,0 +1,13 @@
+# OCR 后端（二选一，默认 ocrmac）：
+#   ocrmac             macOS Vision 框架，需 macOS + pyobjc-framework-Vision/CoreML
+#   rapidocr-onnxruntime  ONNX Runtime，跨平台
+# 本应用不随包携带 Python 环境：在目标机器上自行安装 Python 3.10+ 并
+# pip install -r requirements.txt，然后在应用设置里填写解释器路径。
+ocrmac>=1.0.1
+rapidocr-onnxruntime>=1.4.4
+fastapi>=0.115
+uvicorn>=0.30
+python-multipart>=0.0.9
+jieba>=0.42
+pyautogui>=0.9.54
+curl_cffi>=0.7  # 补全答案映射时模拟浏览器指纹调用 s.175dt.com

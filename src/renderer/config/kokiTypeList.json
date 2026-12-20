@@ -1,0 +1,274 @@
+[
+  {
+    "id": 15,
+    "title": "乡试",
+    "logo": "1113-a02dbede-00000.png",
+    "availableWidth": 630,
+    "availableHeight": 413,
+    "featureAreaPos": {
+      "left": 288,
+      "top": 2,
+      "width": 100,
+      "height": 18
+    },
+    "selectAnswerHeight": 54,
+    "selectAnswerWidth": 165,
+    "selectAnswerLeft": 0,
+    "selectAnswerTop": 0,
+    "questionAreaPos": {
+      "left": 218,
+      "top": 82,
+      "width": 385,
+      "height": 85
+    },
+    "answerAreas": [
+      {
+        "left": 230,
+        "top": 206,
+        "width": 165,
+        "height": 49
+      },
+      {
+        "left": 438,
+        "top": 206,
+        "width": 160,
+        "height": 49
+      },
+      {
+        "left": 230,
+        "top": 281,
+        "width": 165,
+        "height": 49
+      },
+      {
+        "left": 438,
+        "top": 281,
+        "width": 165,
+        "height": 49
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "logo": "1613-ec3608bc-00000.png",
+    "title": "会试",
+    "availableWidth": 630,
+    "availableHeight": 413,
+    "featureAreaPos": {
+      "left": 288,
+      "top": 2,
+      "width": 100,
+      "height": 18
+    },
+    "anotherType": {
+      "availableWidth": 630,
+      "availableHeight": 441,
+      "questionAreaPos": {
+        "left": 322,
+        "top": 52,
+        "width": 275,
+        "height": 183
+      },
+      "selectAnswerHeight": 49,
+      "selectAnswerWidth": 109,
+      "answerAreas": [
+        {
+          "left": 340,
+          "top": 253,
+          "width": 109,
+          "height": 49
+        },
+        {
+          "left": 488,
+          "top": 253,
+          "width": 109,
+          "height": 49
+        },
+        {
+          "left": 340,
+          "top": 326,
+          "width": 109,
+          "height": 49
+        },
+        {
+          "left": 488,
+          "top": 326,
+          "width": 109,
+          "height": 49
+        }
+      ]
+    },
+    "selectAnswerHeight": 54,
+    "selectAnswerWidth": 165,
+    "selectAnswerLeft": 0,
+    "selectAnswerTop": 0,
+    "questionAreaPos": {
+      "left": 218,
+      "top": 82,
+      "width": 385,
+      "height": 85
+    },
+    "answerAreas": [
+      {
+        "left": 228,
+        "top": 206,
+        "width": 165,
+        "height": 49
+      },
+      {
+        "left": 438,
+        "top": 206,
+        "width": 160,
+        "height": 49
+      },
+      {
+        "left": 228,
+        "top": 281,
+        "width": 165,
+        "height": 49
+      },
+      {
+        "left": 438,
+        "top": 281,
+        "width": 165,
+        "height": 49
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "logo": "1286-bba4ed07-00000.png",
+    "title": "殿试",
+    "availableWidth": 630,
+    "availableHeight": 413,
+    "featureAreaPos": {
+      "left": 288,
+      "top": 2,
+      "width": 100,
+      "height": 18
+    },
+    "anotherType": {
+      "availableWidth": 630,
+      "availableHeight": 441,
+      "questionAreaPos": {
+        "left": 322,
+        "top": 52,
+        "width": 275,
+        "height": 183
+      },
+      "selectAnswerHeight": 49,
+      "selectAnswerWidth": 109,
+      "answerAreas": [
+        {
+          "left": 340,
+          "top": 253,
+          "width": 109,
+          "height": 49
+        },
+        {
+          "left": 488,
+          "top": 253,
+          "width": 109,
+          "height": 49
+        },
+        {
+          "left": 340,
+          "top": 326,
+          "width": 109,
+          "height": 49
+        },
+        {
+          "left": 488,
+          "top": 326,
+          "width": 109,
+          "height": 49
+        }
+      ]
+    },
+    "selectAnswerHeight": 54,
+    "selectAnswerWidth": 165,
+    "selectAnswerLeft": 0,
+    "selectAnswerTop": 0,
+    "questionAreaPos": {
+      "left": 218,
+      "top": 82,
+      "width": 385,
+      "height": 85
+    },
+    "answerAreas": [
+      {
+        "left": 228,
+        "top": 206,
+        "width": 165,
+        "height": 49
+      },
+      {
+        "left": 438,
+        "top": 206,
+        "width": 160,
+        "height": 49
+      },
+      {
+        "left": 228,
+        "top": 281,
+        "width": 165,
+        "height": 49
+      },
+      {
+        "left": 438,
+        "top": 281,
+        "width": 165,
+        "height": 49
+      }
+    ]
+  },
+  {
+    "id": 25,
+    "title": "房都尉",
+    "availableWidth": 550,
+    "availableHeight": 340,
+    "featureAreaPos": {
+      "left": 230,
+      "top": 0,
+      "width": 100,
+      "height": 18
+    },
+    "logo": "0733-67b62ed5-00000.png",
+    "selectAnswerHeight": 50,
+    "selectAnswerWidth": 214,
+    "selectAnswerLeft": 0,
+    "selectAnswerTop": 0,
+    "questionAreaPos": {
+      "left": 55,
+      "top": 63,
+      "width": 470,
+      "height": 40
+    },
+    "answerAreas": [
+      {
+        "left": 55,
+        "top": 150,
+        "width": 214,
+        "height": 50
+      },
+      {
+        "left": 308,
+        "top": 150,
+        "width": 214,
+        "height": 50
+      },
+      {
+        "left": 55,
+        "top": 225,
+        "width": 214,
+        "height": 50
+      },
+      {
+        "left": 308,
+        "top": 225,
+        "width": 214,
+        "height": 50
+      }
+    ]
+  }
+]

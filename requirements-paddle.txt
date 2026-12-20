@@ -1,0 +1,8 @@
+# PaddleOCR 后端可选依赖（体积大，默认不安装）。
+# 在目标机器的 Python 环境里手动安装：
+#   pip install -r requirements-paddle.txt
+# 然后在应用设置里把「Python 解释器路径」指向该环境，OCR 后端选 paddleocr。
+paddlepaddle>=2.5,<3.0
+paddleocr>=2.7,<2.8
+# paddle 2.6 系针对 numpy 1.x 构建，numpy 2 会导致加载报错
+numpy<2

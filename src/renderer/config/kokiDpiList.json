@@ -1,0 +1,17 @@
+[
+  {
+    "name": "small",
+    "width": 652,
+    "height": 543
+  },
+  {
+    "name": "middle",
+    "width": 809,
+    "height": 660
+  },
+  {
+    "name": "large",
+    "width": 1033,
+    "height": 828
+  }
+]

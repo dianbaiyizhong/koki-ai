@@ -1,0 +1,98 @@
+@charset "utf-8";
+/* 移植自 web 工程 src/component/mhxy(mhxy.vue + style_hd.css):底部山景滚动 + 四个角色逐帧动画 */
+
+.koki-scene {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 532px;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* 性能说明:
+ * 1. 滚动层用 transform 合成器动画(GPU),不用 left —— 避免每帧重绘 5760px 大图层;
+ * 2. 角色动画预渲染为动画 WebP(12 帧循环),由 Chromium 解码播放,
+ *    代替 CSS background-position/width/height 逐帧动画(那种写法每帧都触发重绘)。
+ * 重新生成 WebP:python3 scripts/generate_character_webp.py
+ */
+
+.koki-scene-mountain {
+  position: absolute;
+  width: 5760px;
+  left: -1920px;
+  bottom: 0;
+  height: 532px;
+  background: url('./assets/anim/mountain.png');
+  background-repeat: repeat-x;
+  will-change: transform;
+  animation: koki-mountain 46s linear infinite;
+}
+
+.koki-scene-rock {
+  position: absolute;
+  z-index: 2;
+  height: 374px;
+  width: 5760px;
+  left: -1920px;
+  bottom: 0;
+  background: url('./assets/anim/bottom.png') repeat;
+  background-repeat: repeat-x;
+  will-change: transform;
+  animation: koki-rock 100s linear infinite;
+}
+
+@keyframes koki-mountain {
+  /* 元素固定在 left:-1920px,用位移向右移动一个贴图周期(1920px)后瞬移复位,视觉无缝 */
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(1920px, 0, 0);
+  }
+}
+
+@keyframes koki-rock {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(1920px, 0, 0);
+  }
+}
+
+/* 角色层:原 .mhxy(top:160px) + .box(1024x330) */
+.koki-scene-roles {
+  position: absolute;
+  left: 50%;
+  margin-left: -512px;
+  top: 160px;
+  width: 1024px;
+  height: 330px;
+  z-index: 1;
+}
+
+.koki-scene-rp1 {
+  position: absolute;
+  margin-left: 20px;
+  margin-top: 100px;
+}
+.koki-scene-rp2 {
+  position: absolute;
+  width: 305px;
+  margin-left: 240px;
+  margin-top: 110px;
+}
+.koki-scene-rp3 {
+  position: absolute;
+  width: 252px;
+  margin-left: 400px;
+}
+.koki-scene-rp4 {
+  position: absolute;
+  width: 317px;
+  margin-left: 670px;
+  margin-top: 100px;
+}

@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+server/data/bank.sqlite
+*.log
+.DS_Store
+
+# Electron 工程
+node_modules/
+dist/
+dist-electron/
+release/
+resources/backend/

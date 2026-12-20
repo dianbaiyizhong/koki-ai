@@ -1,0 +1,60 @@
+appId: com.koki.desktop
+productName: KokiDesktop
+copyright: Copyright © 2026 Koki Desktop
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+asar: true
+extraResources:
+  # 后端代码与题库：只有一份源码（根目录 server/），打包时直接装入。
+  # 不随包携带 Python 环境——目标机器自行安装 Python 并 pip install -r requirements.txt，
+  # 然后在应用设置里填写解释器路径（或保证 PATH 里有 python）。
+  - from: server
+    to: backend/server
+    filter:
+      - '**/*'
+      - '!**/__pycache__/**'
+      - '!**/*.pyc'
+      - '!**/.DS_Store'
+      # OCR 增强模型（约 204MB）不随包分发，需要时单独下载放进 backend/server/models/
+      - '!models/**'
+mac:
+  icon: build/icon.icns
+  identity: null
+  category: public.app-category.games
+  target:
+    - target: dmg
+      arch:
+        - universal
+    - target: zip
+      arch:
+        - universal
+  artifactName: ${productName}-${version}-mac-${arch}.${ext}
+dmg:
+  title: Koki Desktop
+  contents:
+    - x: 130
+      y: 220
+    - x: 410
+      y: 220
+      type: link
+      path: /Applications
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: ${productName}-${version}-win-x64-setup.exe
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Koki Desktop
+  uninstallDisplayName: Koki Desktop
