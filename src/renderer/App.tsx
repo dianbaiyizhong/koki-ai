@@ -5,6 +5,7 @@ import {
   ShieldCheck,
   CheckCircle2,
   AlertCircle,
+  Music2,
 } from 'lucide-react'
 import fangduweiIcon from './assets/menu/fangduwei.png'
 import xiangshiIcon from './assets/menu/xiangshi.png'
@@ -16,11 +17,12 @@ import BottomScene from './components/BottomScene'
 import MonitorPage from './components/pages/MonitorPage'
 import SettingsPage from './components/pages/SettingsPage'
 import AppearancePage from './components/pages/AppearancePage'
+import BgmPage from './components/pages/BgmPage'
 import { api, isPreview } from './api'
 import { useToast } from './toast'
 import { addMonitor, useMonitors } from './store/monitors'
 
-type Tab = 'fdw' | 'xs' | 'hs' | 'ds' | 'settings' | 'appearance'
+type Tab = 'fdw' | 'xs' | 'hs' | 'ds' | 'bgm' | 'settings' | 'appearance'
 
 const NAV: {
   id: Tab
@@ -33,6 +35,7 @@ const NAV: {
   { id: 'xs', label: '乡试', img: xiangshiIcon, typeId: 15 },
   { id: 'hs', label: '会试', img: huishiIcon, typeId: 16 },
   { id: 'ds', label: '殿试', img: dianshiIcon, typeId: 17 },
+  { id: 'bgm', label: 'BGM', icon: Music2 },
   { id: 'settings', label: '设置', icon: Settings2 },
   { id: 'appearance', label: '外观', icon: Palette },
 ]
@@ -142,6 +145,7 @@ export default function App() {
           <div className={cn('h-full', tab === 'ds' ? '' : 'hidden')}>
             <MonitorPage typeId={17} active={tab === 'ds'} />
           </div>
+          {tab === 'bgm' && <BgmPage />}
           {tab === 'settings' && <SettingsPage />}
           {tab === 'appearance' && <AppearancePage />}
         </main>

@@ -309,10 +309,13 @@ def clear_cache() -> None:
         _cache.clear()
 
 
-def recognize(image: Any, *, is_white: bool = False, use_cache: bool = True) -> str:
-    """识别图片中的全部文字并拼接。image 可为 bytes / PIL / 路径 / ndarray。"""
+def recognize(image: Any, *, is_white: bool = False, use_cache: bool = True, optimize: bool = True) -> str:
+    """识别图片中的全部文字并拼接。image 可为 bytes / PIL / 路径 / ndarray。
+
+    optimize=False 时跳过题干专用的纠错清洗，保留原始识别文字（BGM 等通用场景使用）。
+    """
     bgr = _to_bgr(image)
-    cache_key = hashlib.md5(bgr.tobytes()).hexdigest() + ("_w" if is_white else "")
+    cache_key = hashlib.md5(bgr.tobytes()).hexdigest() + ("_w" if is_white else "") + ("_o" if optimize else "")
     if use_cache:
         cached = _cache_get(cache_key)
         if cached is not None:
@@ -343,7 +346,9 @@ def recognize(image: Any, *, is_white: bool = False, use_cache: bool = True) -> 
             if score >= config.OCR_CONFIDENCE:
                 parts.append(text)
 
-    text = optimize_text("".join(parts))
+    text = "".join(parts)
+    if optimize:
+        text = optimize_text(text)
     if use_cache:
         _cache_put(cache_key, text)
     log.info("特征 OCR: %s", text)

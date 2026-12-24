@@ -1,5 +1,5 @@
 /** 渲染层 IPC 封装。浏览器预览（无 Electron 注入）时自动降级为 Mock，便于看版式。 */
-import type { AppSettings, BackendStatus, ModelDownloadProgress, OcrModelStatus, SourceInfo } from '../shared/types'
+import type { AppSettings, BackendStatus, BgmAudio, ModelDownloadProgress, OcrModelStatus, SourceInfo } from '../shared/types'
 
 export interface Api {
   window: {
@@ -39,6 +39,11 @@ export interface Api {
   app: {
     dataPath: () => Promise<string>
     openDataDir: () => Promise<void>
+  }
+  bgm: {
+    pickAudio: () => Promise<BgmAudio[]>
+    readAudio: (audio: BgmAudio) => Promise<string>
+    deleteAudio: (audios: BgmAudio[]) => Promise<void>
   }
 }
 
@@ -120,6 +125,11 @@ function mockApi(): Api {
       onProgress: () => () => {},
     },
     app: { dataPath: async () => '~/Library/Application Support/KokiDesktop', openDataDir: async () => {} },
+    bgm: {
+      pickAudio: async () => [],
+      readAudio: async () => '',
+      deleteAudio: async () => {},
+    },
   }
 }
 

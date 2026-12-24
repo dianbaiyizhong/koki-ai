@@ -51,6 +51,11 @@ const api = {
     dataPath: () => invoke('app:dataPath'),
     openDataDir: () => invoke('app:openDataDir'),
   },
+  bgm: {
+    pickAudio: () => invoke('bgm:pickAudio'),
+    readAudio: (audio: unknown) => invoke('bgm:readAudio', audio),
+    deleteAudio: (audios: unknown[]) => invoke('bgm:deleteAudio', audios),
+  },
 }
 
 contextBridge.exposeInMainWorld('koki', api)

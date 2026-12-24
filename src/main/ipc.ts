@@ -11,7 +11,8 @@ import {
 } from './backend'
 import { getAllSettings, getSetting, setSetting } from './settings'
 import { downloadModels, modelStatus } from './ocr-models'
-import type { AppSettings, SourceInfo } from '../shared/types'
+import { deleteAudioFiles, pickAudioFiles, readAudioDataUrl } from './bgm-audio'
+import type { AppSettings, BgmAudio, SourceInfo } from '../shared/types'
 
 const execFileAsync = promisify(execFile)
 
@@ -155,4 +156,11 @@ export function registerIpc(): void {
       return list
     },
   )
+
+  // ---------------------------------------------------------------- BGM 音频
+  ipcMain.handle('bgm:pickAudio', async () => pickAudioFiles())
+  ipcMain.handle('bgm:readAudio', (_event, audio: BgmAudio) => readAudioDataUrl(audio))
+  ipcMain.handle('bgm:deleteAudio', (_event, audios: BgmAudio[]) => {
+    deleteAudioFiles(audios)
+  })
 }

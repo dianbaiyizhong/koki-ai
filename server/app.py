@@ -130,6 +130,28 @@ async def ocr_selftest():
         return fail(str(exc))
 
 
+@api.post("/ocr/recognize")
+async def ocr_recognize(
+    file: UploadFile = File(...),
+    isWhite: bool = Form(False),
+    optimize: bool = Form(True),
+    useCache: bool = Form(True),
+):
+    """通用 OCR：只返回图片中的文字，不做题库检索。
+
+    供 BGM 场景监听等自定义区域识别使用。返回 {code, data: {text}}。
+    """
+    from . import ocr
+
+    try:
+        raw = await file.read()
+        text = ocr.recognize(raw, is_white=isWhite, optimize=optimize, use_cache=useCache)
+        return ok({"text": text})
+    except Exception as exc:
+        log.exception("通用 OCR 失败")
+        return fail(str(exc))
+
+
 @api.get("/click")
 async def click():
     mouse.controller.click()
