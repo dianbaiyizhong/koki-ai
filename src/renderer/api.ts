@@ -1,5 +1,15 @@
 /** 渲染层 IPC 封装。浏览器预览（无 Electron 注入）时自动降级为 Mock，便于看版式。 */
-import type { AppSettings, BackendStatus, BgmAudio, ModelDownloadProgress, OcrModelStatus, SourceInfo } from '../shared/types'
+import type {
+  AppSettings,
+  AtlasStatus,
+  AudioControlStatus,
+  AudioMuteResult,
+  BackendStatus,
+  BgmAudio,
+  ModelDownloadProgress,
+  OcrModelStatus,
+  SourceInfo,
+} from '../shared/types'
 
 export interface Api {
   window: {
@@ -45,6 +55,17 @@ export interface Api {
     readAudio: (audio: BgmAudio) => Promise<string>
     deleteAudio: (audios: BgmAudio[]) => Promise<void>
   }
+  audioControl: {
+    status: () => Promise<AudioControlStatus>
+    setMute: (targets: string[], mute: boolean) => Promise<AudioMuteResult>
+    startHelper: () => Promise<{ ok: boolean; error?: string }>
+    openHelperPage: () => Promise<void>
+  }
+  atlas: {
+    status: () => Promise<AtlasStatus>
+    pickDir: () => Promise<AtlasStatus>
+    openDir: () => Promise<void>
+  }
 }
 
 declare global {
@@ -62,10 +83,11 @@ function mockApi(): Api {
     autoClick: true,
     captureInterval: 300,
     minScore: 5,
-    theme: 'dark',
-    opacity: 0.82,
-    cardOpacity: null,
-  }
+      theme: 'dark',
+      opacity: 0.82,
+      cardOpacity: null,
+      atlasDir: '',
+    }
   const backend: BackendStatus = {
     state: 'ready',
     port: 8088,
@@ -129,6 +151,40 @@ function mockApi(): Api {
       pickAudio: async () => [],
       readAudio: async () => '',
       deleteAudio: async () => {},
+    },
+    audioControl: {
+      status: async () => ({
+        platform: navigator.platform,
+        available: false,
+        reason: '预览模式',
+        hint: '预览模式下不会真正控制系统音量',
+        mutedApps: [],
+        lastError: '',
+      }),
+      setMute: async (_targets, _mute) => ({ ok: true, mutedApps: [], touched: [] }),
+      startHelper: async () => ({ ok: false, error: '预览模式' }),
+      openHelperPage: async () => {},
+    },
+    atlas: {
+      status: async () => ({
+        available: true,
+        root: '(工程目录 xyq_pets_frames)',
+        baseUrl: '',
+        pets: 0,
+        forms: 0,
+        frames: 0,
+        generatedAt: '',
+      }),
+      pickDir: async () => ({
+        available: true,
+        root: '(工程目录 xyq_pets_frames)',
+        baseUrl: '',
+        pets: 0,
+        forms: 0,
+        frames: 0,
+        generatedAt: '',
+      }),
+      openDir: async () => {},
     },
   }
 }

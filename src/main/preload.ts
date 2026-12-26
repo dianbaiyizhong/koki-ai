@@ -56,6 +56,17 @@ const api = {
     readAudio: (audio: unknown) => invoke('bgm:readAudio', audio),
     deleteAudio: (audios: unknown[]) => invoke('bgm:deleteAudio', audios),
   },
+  audioControl: {
+    status: () => invoke('audioControl:status'),
+    setMute: (targets: string[], mute: boolean) => invoke('audioControl:setMute', targets, mute),
+    startHelper: () => invoke('audioControl:startHelper'),
+    openHelperPage: () => invoke('audioControl:openHelperPage'),
+  },
+  atlas: {
+    status: () => invoke('atlas:status'),
+    pickDir: () => invoke('atlas:pickDir'),
+    openDir: () => invoke('atlas:openDir'),
+  },
 }
 
 contextBridge.exposeInMainWorld('koki', api)

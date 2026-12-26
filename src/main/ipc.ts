@@ -12,6 +12,13 @@ import {
 import { getAllSettings, getSetting, setSetting } from './settings'
 import { downloadModels, modelStatus } from './ocr-models'
 import { deleteAudioFiles, pickAudioFiles, readAudioDataUrl } from './bgm-audio'
+import {
+  getAudioControlStatus,
+  openAudioHelperPage,
+  setAppsMuted,
+  startAudioHelper,
+} from './audio-control'
+import { getAtlasInfo, openAtlasDir, pickAtlasDir } from './pet-atlas'
 import type { AppSettings, BgmAudio, SourceInfo } from '../shared/types'
 
 const execFileAsync = promisify(execFile)
@@ -163,4 +170,22 @@ export function registerIpc(): void {
   ipcMain.handle('bgm:deleteAudio', (_event, audios: BgmAudio[]) => {
     deleteAudioFiles(audios)
   })
+
+  // ---------------------------------------------------------------- 按应用静音
+  ipcMain.handle('audioControl:status', () => getAudioControlStatus())
+  ipcMain.handle('audioControl:setMute', (_event, targets: string[], mute: boolean) =>
+    setAppsMuted(Array.isArray(targets) ? targets : [], Boolean(mute)))
+  ipcMain.handle('audioControl:startHelper', () => startAudioHelper())
+  ipcMain.handle('audioControl:openHelperPage', () => openAudioHelperPage())
+
+  // ---------------------------------------------------------------- 召唤兽图谱
+  ipcMain.handle('atlas:status', () => getAtlasInfo())
+  ipcMain.handle('atlas:pickDir', async () => {
+    try {
+      return await pickAtlasDir()
+    } catch (error) {
+      throw new Error(error instanceof Error ? error.message : String(error))
+    }
+  })
+  ipcMain.handle('atlas:openDir', () => openAtlasDir())
 }

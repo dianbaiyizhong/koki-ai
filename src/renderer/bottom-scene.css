@@ -16,6 +16,8 @@
  * 1. 滚动层用 transform 合成器动画(GPU),不用 left —— 避免每帧重绘 5760px 大图层;
  * 2. 角色动画预渲染为动画 WebP(12 帧循环),由 Chromium 解码播放,
  *    代替 CSS background-position/width/height 逐帧动画(那种写法每帧都触发重绘)。
+ * 3. 背景与角色素材均为 3x 高清版,通过 background-size / img 逻辑尺寸缩放显示,
+ *    保持原布局与滚动周期不变,在 Retina 屏上更清晰。
  * 重新生成 WebP:python3 scripts/generate_character_webp.py
  */
 
@@ -25,7 +27,8 @@
   left: -1920px;
   bottom: 0;
   height: 532px;
-  background: url('./assets/anim/mountain.png');
+  background: url('./assets/anim/mountain.webp');
+  background-size: 2016px 532px;
   background-repeat: repeat-x;
   will-change: transform;
   animation: koki-mountain 46s linear infinite;
@@ -38,7 +41,8 @@
   width: 5760px;
   left: -1920px;
   bottom: 0;
-  background: url('./assets/anim/bottom.png') repeat;
+  background: url('./assets/anim/bottom.webp') repeat;
+  background-size: 1104px 374px;
   background-repeat: repeat-x;
   will-change: transform;
   animation: koki-rock 100s linear infinite;
@@ -72,6 +76,24 @@
   width: 1024px;
   height: 330px;
   z-index: 1;
+}
+
+/* 角色 WebP 内为 3x 像素, img 显式按原逻辑尺寸显示以保持原布局 */
+.koki-scene-roles img {
+  display: block;
+  height: auto;
+}
+.koki-scene-rp1 img {
+  width: 246px;
+}
+.koki-scene-rp2 img {
+  width: 305px;
+}
+.koki-scene-rp3 img {
+  width: 254px;
+}
+.koki-scene-rp4 img {
+  width: 305px;
 }
 
 .koki-scene-rp1 {

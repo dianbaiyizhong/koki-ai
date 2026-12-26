@@ -19,12 +19,14 @@ import {
 import { cn } from '@/lib/utils'
 import type {
   BgmAudio,
+  BgmAudioOutputConfig,
   BgmMatchMode,
   BgmMonitor,
   BgmMonitorStatus,
   Rect,
 } from '../../shared/types'
 import { api, isPreview } from '../api'
+import { syncAudioMute } from '../lib/audio-output'
 import {
   addBgmRule,
   addBgmAudios,
@@ -99,10 +101,16 @@ function matchText(text: string, keyword: string, mode: BgmMatchMode): boolean {
 export default function BgmMonitorCard({
   monitor,
   audios,
+  audioOutput,
+  audioMuted,
 }: {
   monitor: BgmMonitor
   audios: BgmAudio[]
+  audioOutput: BgmAudioOutputConfig
+  audioMuted: boolean
 }) {
+  const audioOutputRef = useRef(audioOutput)
+  audioOutputRef.current = audioOutput
   const videoRef = useRef<HTMLVideoElement>(null)
   const streamRef = useRef<MediaStream | null>(null)
   const timerRef = useRef<number | null>(null)
@@ -185,12 +193,14 @@ export default function BgmMonitorCard({
     }
   })()
 
-  /** 播放某条规则绑定的音乐。音频 data URL 按需加载并缓存。 */
+  /** 命中时先静音目标游戏音频，再播放自定义音乐；音频 data URL 按需加载并缓存。 */
   const playAudio = useCallback(
     async (ruleId: string, audioId: string, volume: number) => {
       const audio = audioById.get(audioId)
       const el = audioRef.current
       if (!audio || !el) return
+      const muteResult = await syncAudioMute(monitor.id, true, audioOutput)
+      const muteError = muteResult && !muteResult.ok ? muteResult.error : ''
       try {
         let dataUrl = audioCacheRef.current.get(audioId)
         if (!dataUrl) {
@@ -206,16 +216,17 @@ export default function BgmMonitorCard({
           matchedRuleId: ruleId,
           currentAudioName: audio.name,
           lastAt: Date.now(),
-          error: '',
+          error: muteError ? `静音游戏音频失败：${muteError}` : '',
         })
       } catch (error) {
+        void syncAudioMute(monitor.id, false, audioOutput)
         const msg = error instanceof Error ? error.message : String(error)
         updateBgmRuntime(monitor.id, { status: 'error', error: `播放失败：${msg}` })
       }
     },
     // audioById 每次渲染重建，这里依赖 audios 即可
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [monitor.id, audios],
+    [monitor.id, audios, audioOutput],
   )
 
   const stopAudio = useCallback(() => {
@@ -224,8 +235,9 @@ export default function BgmMonitorCard({
       el.pause()
       el.currentTime = 0
     }
+    void syncAudioMute(monitor.id, false, audioOutput)
     updateBgmRuntime(monitor.id, { currentAudioName: '', matchedRuleId: '' })
-  }, [monitor.id])
+  }, [monitor.id, audioOutput])
 
   const [importing, setImporting] = useState(false)
   async function importAudio() {
@@ -277,8 +289,16 @@ export default function BgmMonitorCard({
         lastAt: Date.now(),
       })
 
-      if (!text) {
+      const handleMiss = () => {
+        if (audioOutput.enabled && audioOutput.restoreOnMiss) {
+          if (current.runtime.currentAudioName || current.runtime.matchedRuleId) stopAudio()
+          else void syncAudioMute(monitor.id, false, audioOutput)
+        }
         updateBgmRuntime(monitor.id, { status: 'watching' })
+      }
+
+      if (!text) {
+        handleMiss()
         return
       }
 
@@ -286,7 +306,7 @@ export default function BgmMonitorCard({
         (rule) => rule.enabled && rule.audioId && matchText(text, rule.keyword, rule.matchMode),
       )
       if (!hit) {
-        updateBgmRuntime(monitor.id, { status: 'watching' })
+        handleMiss()
         return
       }
 
@@ -305,7 +325,7 @@ export default function BgmMonitorCard({
     } finally {
       busyRef.current = false
     }
-  }, [monitor.id, playAudio])
+  }, [monitor.id, playAudio, audioOutput, stopAudio])
 
   // 用 ref 持有最新 tick：轮询定时器只依赖 sourceId/interval，不因音频库变化重复捕获窗口
   tickRef.current = tick
@@ -382,13 +402,15 @@ export default function BgmMonitorCard({
       streamRef.current?.getTracks().forEach((track) => track.stop())
       streamRef.current = null
       audioRef.current?.pause()
+      void syncAudioMute(monitor.id, false, audioOutputRef.current)
     }
   }, [monitor.id, monitor.sourceId, monitor.interval])
 
   useEffect(() => {
     if (!monitor.enabled && monitor.runtime.status !== 'paused') {
       audioRef.current?.pause()
-      updateBgmRuntime(monitor.id, { status: 'paused' })
+      void syncAudioMute(monitor.id, false, audioOutputRef.current)
+      updateBgmRuntime(monitor.id, { status: 'paused', currentAudioName: '', matchedRuleId: '' })
     }
     if (monitor.enabled && monitor.runtime.status === 'paused') {
       updateBgmRuntime(monitor.id, { status: 'watching' })
@@ -554,6 +576,11 @@ export default function BgmMonitorCard({
           <span className="min-w-0 flex-1 truncate text-[11px] text-foreground">
             {monitor.runtime.currentAudioName ? `正在播放：${monitor.runtime.currentAudioName}` : '未播放'}
           </span>
+          {audioMuted && (
+            <span className="shrink-0 rounded bg-primary/15 px-1.5 py-0.5 text-[9px] font-medium text-primary">
+              游戏静音
+            </span>
+          )}
           {monitor.runtime.currentAudioName && (
             <button
               className="rounded-md p-1 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"

@@ -2,6 +2,7 @@
 import { useSyncExternalStore } from 'react'
 import type {
   BgmAudio,
+  BgmAudioOutputConfig,
   BgmMonitor,
   BgmMonitorConfig,
   BgmMonitorRuntime,
@@ -11,6 +12,13 @@ import type {
 
 const MONITORS_KEY = 'koki-bgm-monitors-v1'
 const AUDIO_KEY = 'koki-bgm-audio-v1'
+const AUDIO_OUTPUT_KEY = 'koki-bgm-audio-output-v1'
+
+const DEFAULT_AUDIO_OUTPUT: BgmAudioOutputConfig = {
+  enabled: true,
+  targets: ['梦幻西游'],
+  restoreOnMiss: true,
+}
 
 const ZERO_AREA: Rect = { left: 0, top: 0, width: 0, height: 0 }
 
@@ -37,7 +45,7 @@ function load<T>(key: string): T[] {
   }
 }
 
-function save<T>(key: string, value: T[]): void {
+function save<T>(key: string, value: T): void {
   try {
     localStorage.setItem(key, JSON.stringify(value))
   } catch {
@@ -56,6 +64,20 @@ let monitors: BgmMonitor[] = load<BgmMonitorConfig>(MONITORS_KEY).map((config) =
 // ---------------------------------------------------------------- 音频库
 let audios: BgmAudio[] = load<BgmAudio>(AUDIO_KEY)
 
+// ---------------------------------------------------------------- 音频输出控制配置
+function loadOne<T>(key: string, fallback: T): T {
+  try {
+    const raw = localStorage.getItem(key)
+    if (!raw) return fallback
+    const parsed = JSON.parse(raw) as Partial<T>
+    return parsed && typeof parsed === 'object' ? { ...fallback, ...parsed } : fallback
+  } catch {
+    return fallback
+  }
+}
+
+let audioOutput: BgmAudioOutputConfig = loadOne(AUDIO_OUTPUT_KEY, DEFAULT_AUDIO_OUTPUT)
+
 const listeners = new Set<() => void>()
 function emit(): void {
   for (const listener of listeners) listener()
@@ -70,6 +92,17 @@ export function useBgmMonitors(): BgmMonitor[] {
 }
 export function useBgmAudios(): BgmAudio[] {
   return useSyncExternalStore(subscribe, () => audios)
+}
+export function useBgmAudioOutput(): BgmAudioOutputConfig {
+  return useSyncExternalStore(subscribe, () => audioOutput)
+}
+export function getBgmAudioOutput(): BgmAudioOutputConfig {
+  return audioOutput
+}
+export function updateBgmAudioOutput(patch: Partial<BgmAudioOutputConfig>): void {
+  audioOutput = { ...audioOutput, ...patch }
+  save(AUDIO_OUTPUT_KEY, audioOutput)
+  emit()
 }
 
 function persistMonitors(): void {

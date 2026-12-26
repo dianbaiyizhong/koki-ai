@@ -4,10 +4,13 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { startBackend } from './backend'
 import { registerIpc } from './ipc'
+import { startAtlasServer } from './pet-atlas'
 import { getSetting } from './settings'
+import { restoreOnLaunch, restoreOnQuit } from './audio-control'
 
 const isDev = !app.isPackaged
 let mainWindow: BrowserWindow | null = null
+let quitRestored = false
 
 if (!app.requestSingleInstanceLock()) {
   app.quit()
@@ -79,6 +82,10 @@ if (!app.requestSingleInstanceLock()) {
       if (dockIcon && app.dock) app.dock.setIcon(dockIcon)
     }
     registerIpc()
+    // 恢复上次异常退出时残留的游戏静音状态
+    await restoreOnLaunch().catch((error) => console.error('[audio-control]', error))
+    // 图谱仅在本地端口 listen，毫秒级完成；先就绪可避免首屏打开图谱时取不到 baseUrl
+    await startAtlasServer().catch((error) => console.error('[atlas]', error))
     createWindow()
     // 后端启动不阻塞首屏；状态会通过 IPC 推送给界面
     void startBackend().catch((error) => console.error('[backend]', error))
@@ -90,5 +97,15 @@ if (!app.requestSingleInstanceLock()) {
 
   app.on('window-all-closed', () => {
     if (process.platform !== 'darwin') app.quit()
+  })
+
+  // 退出前务必恢复被静音的游戏音频，避免留下哑巴游戏
+  app.on('before-quit', (event) => {
+    if (quitRestored) return
+    event.preventDefault()
+    quitRestored = true
+    void restoreOnQuit()
+      .catch((error) => console.error('[audio-control]', error))
+      .finally(() => app.quit())
   })
 }

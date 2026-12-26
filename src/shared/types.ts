@@ -114,6 +114,8 @@ export interface AppSettings {
   theme: 'dark' | 'light'
   opacity: number
   cardOpacity: number | null
+  /** 召唤兽动画帧资源目录（留空则自动探测） */
+  atlasDir: string
 }
 
 /** rapidocr server 版增强模型（约 204MB，不随包分发，可在设置页下载）。 */
@@ -199,4 +201,79 @@ export interface BgmMonitorRuntime {
 
 export interface BgmMonitor extends BgmMonitorConfig {
   runtime: BgmMonitorRuntime
+}
+
+/** BGM 菜单的「音频输出控制」配置：命中关键字时静音游戏并播放自定义音乐。 */
+export interface BgmAudioOutputConfig {
+  enabled: boolean
+  /** 目标应用名关键词，如「梦幻西游」「my」 */
+  targets: string[]
+  /** 不再命中任何规则时停止自定义音乐并恢复游戏音量 */
+  restoreOnMiss: boolean
+}
+
+export interface AudioControlStatus {
+  platform: string
+  available: boolean
+  reason: string
+  hint: string
+  mutedApps: string[]
+  lastError: string
+}
+
+export interface AudioMuteResult {
+  ok: boolean
+  mutedApps: string[]
+  touched: string[]
+  error?: string
+}
+
+// ---------------------------------------------------------------- 召唤兽图谱
+/** 一个动作目录的帧命名规律；若帧号不连续则用 files 显式列出。 */
+export interface AtlasFrameSpec {
+  prefix?: string
+  width?: number
+  start?: number
+  count?: number
+  files?: string[]
+}
+
+/** 一个召唤兽形态（星级 / 进阶 / 造型），按变体 -> 动作组织帧序列。 */
+export interface AtlasForm {
+  key: string
+  label: string
+  variants: Record<string, Record<string, AtlasFrameSpec>>
+}
+
+/** 一只召唤兽（同名不同等级按 key 区分）。 */
+export interface AtlasPet {
+  key: string
+  name: string
+  category: string
+  subcat: string
+  /** 相对资源根目录的官方头像路径（45x45） */
+  avatar?: string
+  /** 相对资源根目录的首帧路径，用作列表缩略图 */
+  thumb: string
+  forms: AtlasForm[]
+}
+
+export interface AtlasData {
+  version: number
+  generated_at: string
+  stats: { pets: number; forms: number; frame_groups: number; frames: number }
+  categories: string[]
+  actions: string[]
+  variants: string[]
+  pets: AtlasPet[]
+}
+
+export interface AtlasStatus {
+  available: boolean
+  root: string
+  baseUrl: string
+  pets: number
+  forms: number
+  frames: number
+  generatedAt: string
 }

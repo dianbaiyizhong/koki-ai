@@ -3,8 +3,9 @@
 参考原工程 `/Documents/GitHub/koki` 重写：**Electron 桌面应用 + Python FastAPI 后端**，只保留 **房都尉 / 乡试 / 会试 / 殿试** 四种答题活动，去掉了 Java、MySQL、Lucene/ES 和外部 OCR 进程。
 
 - **跨平台**：macOS / Windows 通用。OCR 按平台自动选择——macOS 用 `ocrmac`（Vision 框架），Windows 用 `rapidocr`，设置页可手动切换。
-- **界面**：无边框深色主题，左侧菜单 房都尉/乡试/会试/殿试/设置/外观，主界面支持同时监视多个游戏窗口（自动填满式卡片排布）。
+- **界面**：无边框深色主题，左侧菜单 房都尉/乡试/会试/殿试/图谱/BGM/设置/外观，主界面支持同时监视多个游戏窗口（自动填满式卡片排布）。
 - **功能**：逐窗口捕获 → 特征判定 → 题干 OCR → 题库检索 → 选项匹配 → 红框高亮答案，可开自动点击（默认关闭，卡片头部鼠标图标开启）。
+- **BGM 场景音乐与音频输出控制**：监听指定区域 OCR，命中关键字时静音目标游戏并播放导入的自定义音乐，失配/暂停/退出时自动恢复游戏音量。macOS 需安装并运行开源 [Background Music](https://github.com/kyleneideck/BackgroundMusic)（`brew install --cask background-music`）提供按应用音量控制；Windows 使用内置 WASAPI 按进程静音，无需额外软件。
 
 ## 目录结构
 
@@ -38,6 +39,19 @@ npm run dist:win   # Windows 安装包（nsis，建议在 Windows 上打包）
 - **屏幕录制权限**（macOS：系统设置 → 隐私与安全性 → 屏幕录制），窗口捕获需要；
 - **辅助功能权限**（自动点击需要，macOS）；
 - 游戏窗口请使用标准档位尺寸（1036×830 / 812×662 / 652×542），应用会自动识别缩放比例（含 macOS 缩放显示模式的非整数倍）。
+
+## 召唤兽图谱
+
+左侧「图谱」提供官方召唤兽动画帧图鉴：按大类 / 携带等级 / 名字搜索，切换星级与未进阶/进阶形态、普通/变异/三星变异变体，Canvas 逐帧播放站立/行走/施法/攻击，支持逐帧、倍速、循环、缩放、四动作同屏对比与收藏（快捷键：空格播放暂停、← → 逐帧、1~4 切动作）。
+
+帧资源（约 1.44 GB / 66867 帧）不随安装包分发，默认读取工程根目录 `xyq_pets_frames/`，也可在图谱页「切换资源」指定任意包含 `atlas.json` 的目录（路径记入应用设置 `atlasDir`）。主进程只在本机随机端口提供只读静态服务，渲染层不接触文件系统。
+
+重新抓取 / 更新图鉴后重建索引：
+
+```bash
+python3 scripts/crawl_xyq_pet_frames.py --out ./xyq_pets_frames --refresh-meta
+python3 scripts/build_pet_atlas.py --root ./xyq_pets_frames
+```
 
 ## 单独运行后端（可选）
 

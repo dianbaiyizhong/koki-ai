@@ -11,3 +11,5 @@ dist-electron/
 release/
 resources/backend/
 .idea
+xyq_pets_frames_upscaled/*
+*.mp3

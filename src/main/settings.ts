@@ -13,6 +13,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   theme: 'dark',
   opacity: 0.82,
   cardOpacity: null,
+  atlasDir: '',
 }
 
 let cache: Partial<AppSettings> | null = null

@@ -12,17 +12,23 @@ import {
   Pencil,
   Check,
   Info,
+  VolumeX,
+  ExternalLink,
 } from 'lucide-react'
-import type { BgmAudio, SourceInfo } from '../../../shared/types'
+import type { AudioControlStatus, BgmAudio, SourceInfo } from '../../../shared/types'
 import { api, isPreview } from '../../api'
+import { reapplyAudioMute, releaseAllAudioMute } from '../../lib/audio-output'
 import { notify } from '../../toast'
 import {
   addBgmMonitor,
   addBgmAudios,
   clearBgmMonitors,
+  getBgmAudioOutput,
   removeBgmAudios,
   renameBgmAudio,
+  updateBgmAudioOutput,
   useBgmAudios,
+  useBgmAudioOutput,
   useBgmMonitors,
 } from '../../store/bgm'
 import { Button } from '../ui/button'
@@ -31,6 +37,7 @@ import BgmMonitorCard from '../BgmMonitorCard'
 export default function BgmPage() {
   const monitors = useBgmMonitors()
   const audios = useBgmAudios()
+  const audioOutput = useBgmAudioOutput()
   const [sources, setSources] = useState<SourceInfo[]>([])
   const [pickerOpen, setPickerOpen] = useState(false)
   const [search, setSearch] = useState('')
@@ -38,6 +45,10 @@ export default function BgmPage() {
   const [importing, setImporting] = useState(false)
   const [editingAudio, setEditingAudio] = useState<string | null>(null)
   const [audioNameDraft, setAudioNameDraft] = useState('')
+  const [audioStatus, setAudioStatus] = useState<AudioControlStatus | null>(null)
+  const [targetDraft, setTargetDraft] = useState(audioOutput.targets.join('，'))
+  const [startingHelper, setStartingHelper] = useState(false)
+  const targetsKey = audioOutput.targets.join('\u0000')
 
   const filteredSources = useMemo(
     () => sources.filter((source) => source.name.toLowerCase().includes(search.trim().toLowerCase())),
@@ -62,6 +73,72 @@ export default function BgmPage() {
     void refreshSources(false)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  async function refreshAudioStatus() {
+    if (isPreview) return
+    try {
+      setAudioStatus(await api.audioControl.status())
+    } catch {
+      /* 状态刷新失败不打断界面 */
+    }
+  }
+
+  useEffect(() => {
+    void refreshAudioStatus()
+    const timer = window.setInterval(() => void refreshAudioStatus(), 10000)
+    return () => window.clearInterval(timer)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  useEffect(() => {
+    setTargetDraft(audioOutput.targets.join('，'))
+  }, [targetsKey])
+
+  useEffect(() => {
+    void reapplyAudioMute(getBgmAudioOutput()).then(() => refreshAudioStatus())
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [audioOutput.enabled, targetsKey])
+
+  function saveTargets() {
+    const parts = targetDraft.split(/[,，;；\s]+/).map((item) => item.trim()).filter(Boolean)
+    const unique = [...new Set(parts)]
+    if (unique.join('\u0000') !== targetsKey) updateBgmAudioOutput({ targets: unique })
+    setTargetDraft(unique.join('，'))
+  }
+
+  function inferTargets() {
+    const inferred = monitors
+      .map((item) => item.sourceName.split(/\s*[-—|]\s*/)[0].trim())
+      .filter(Boolean)
+    if (inferred.length === 0) {
+      notify('请先添加监听窗口，再自动识别应用名', 'err')
+      return
+    }
+    updateBgmAudioOutput({ targets: [...new Set([...audioOutput.targets, ...inferred])] })
+    notify(`已加入目标应用：${[...new Set(inferred)].join('、')}`)
+  }
+
+  async function manualRestore() {
+    const result = await releaseAllAudioMute(getBgmAudioOutput())
+    if (result && !result.ok) notify(`恢复音量失败：${result.error}`, 'err')
+    else notify('已恢复目标应用的音量')
+    await refreshAudioStatus()
+  }
+
+  async function startHelper() {
+    setStartingHelper(true)
+    try {
+      const result = await api.audioControl.startHelper()
+      if (result.ok) {
+        notify('已启动 Background Music，请允许麦克风权限')
+        window.setTimeout(() => void refreshAudioStatus(), 1200)
+      } else {
+        notify(`启动失败：${result.error}`, 'err')
+      }
+    } finally {
+      setStartingHelper(false)
+    }
+  }
 
   function add(source: SourceInfo) {
     if (monitors.some((monitor) => monitor.sourceId === source.id)) {
@@ -131,6 +208,7 @@ export default function BgmPage() {
               size="sm"
               onClick={() => {
                 clearBgmMonitors()
+                void releaseAllAudioMute(getBgmAudioOutput()).then(() => refreshAudioStatus())
                 notify('已清空所有监听器')
               }}
             >
@@ -157,7 +235,7 @@ export default function BgmPage() {
           <Info className="mt-0.5 size-3.5 shrink-0 text-primary" />
           <span>
             使用步骤：① 在「音乐库」导入本地音频 → ② 添加要监听的窗口 → ③ 点卡片的「调整区域」框住出现文字的位置 →
-            ④ 在卡片里添加规则，填「要识别的文字」并选择对应音乐。识别命中即自动播放，可设置包含/完全相同/正则匹配。
+            ④ 在卡片里添加规则，填「要识别的文字」并选择对应音乐。识别命中即自动静音目标游戏并播放自定义音乐，不再命中时恢复游戏声音。
           </span>
         </div>
 
@@ -238,6 +316,107 @@ export default function BgmPage() {
           </div>
         </div>
 
+        {/* 音频输出控制 */}
+        <div className="surface rounded-xl border border-border/70">
+          <div className="flex items-center justify-between gap-2 border-b border-border/40 px-3 py-2">
+            <div className="flex items-center gap-2">
+              <VolumeX className="size-3.5 text-primary" />
+              <span className="text-xs font-medium">音频输出控制</span>
+              <span className={`rounded px-1.5 py-0.5 text-[10px] ${
+                audioStatus?.available
+                  ? audioOutput.enabled ? 'bg-emerald-500/10 text-emerald-400' : 'bg-muted text-muted-foreground'
+                  : 'bg-amber-500/10 text-amber-300'
+              }`}>
+                {audioStatus?.available
+                  ? audioOutput.enabled ? '就绪' : '已关闭'
+                  : isPreview ? '预览模式' : '需辅助工具'}
+              </span>
+            </div>
+            <label className="flex items-center gap-1 text-[10px] text-muted-foreground" title="识别命中关键字时静音目标应用，并播放自定义音乐">
+              <input
+                type="checkbox"
+                checked={audioOutput.enabled}
+                onChange={(event) => updateBgmAudioOutput({ enabled: event.target.checked })}
+                className="size-3 accent-[var(--primary)]"
+              />
+              命中时屏蔽游戏音频
+            </label>
+          </div>
+          <div className="space-y-2 p-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[10px] text-muted-foreground">目标应用</span>
+              <input
+                value={targetDraft}
+                onChange={(event) => setTargetDraft(event.target.value)}
+                onBlur={saveTargets}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter') saveTargets()
+                  if (event.key === 'Escape') setTargetDraft(audioOutput.targets.join('，'))
+                }}
+                placeholder="应用名或进程关键词，多个用逗号分隔"
+                className="h-7 min-w-[180px] flex-1 rounded border border-border/60 bg-background/50 px-2 text-[11px] outline-none placeholder:text-muted-foreground/70 focus:border-primary/60"
+              />
+              <Button variant="outline" size="sm" onClick={inferTargets}>
+                从窗口识别
+              </Button>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <label className="flex items-center gap-1 text-[10px] text-muted-foreground" title="规则不再命中或监听暂停时，停止自定义音频并恢复游戏音量">
+                <input
+                  type="checkbox"
+                  checked={audioOutput.restoreOnMiss}
+                  onChange={(event) => updateBgmAudioOutput({ restoreOnMiss: event.target.checked })}
+                  className="size-3 accent-[var(--primary)]"
+                />
+                失配时恢复游戏声音
+              </label>
+              <span className="text-[10px] text-muted-foreground">
+                {audioStatus?.mutedApps?.length
+                  ? `已静音：${audioStatus.mutedApps.join('、')}`
+                  : '当前未静音任何应用'}
+              </span>
+              <button
+                className="rounded-md px-1.5 py-1 text-[10px] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:opacity-40"
+                disabled={!audioStatus?.mutedApps?.length}
+                onClick={() => void manualRestore()}
+              >
+                恢复音量
+              </button>
+            </div>
+            {audioStatus && !audioStatus.available && !isPreview && (
+              <div className="space-y-1.5 rounded-lg border border-amber-500/30 bg-amber-500/8 px-2.5 py-2 text-[10px] leading-relaxed text-amber-200/90">
+                <p>{audioStatus.reason}</p>
+                {audioStatus.platform === 'darwin' && (
+                  <>
+                    <p>
+                      macOS 需要开源 Background Music 按应用控制音量：
+                      <code className="ml-1 rounded bg-black/30 px-1 py-0.5 font-mono text-[10px]">brew install --cask background-music</code>
+                    </p>
+                    <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                      <Button size="sm" disabled={startingHelper} onClick={() => void startHelper()}>
+                        {startingHelper ? '启动中…' : '启动 Background Music'}
+                      </Button>
+                      <button
+                        className="flex items-center gap-1 rounded-md px-1.5 py-1 text-[10px] text-amber-300 transition-colors hover:bg-amber-500/15"
+                        onClick={() => void api.audioControl.openHelperPage()}
+                      >
+                        <ExternalLink className="size-3" />
+                        安装说明
+                      </button>
+                    </div>
+                  </>
+                )}
+              </div>
+            )}
+            {audioStatus?.available && (
+              <p className="text-[10px] text-muted-foreground">{audioStatus.hint}</p>
+            )}
+            {audioStatus?.lastError && (
+              <p className="text-[10px] text-destructive">最近错误：{audioStatus.lastError}</p>
+            )}
+          </div>
+        </div>
+
         {/* 监听器列表 */}
         {monitors.length === 0 ? (
           <div className="flex min-h-[220px] items-center justify-center">
@@ -258,7 +437,13 @@ export default function BgmPage() {
         ) : (
           <div className="grid grid-cols-[repeat(auto-fit,minmax(360px,1fr))] gap-3">
             {monitors.map((monitor) => (
-              <BgmMonitorCard key={monitor.id} monitor={monitor} audios={audios} />
+              <BgmMonitorCard
+                key={monitor.id}
+                monitor={monitor}
+                audios={audios}
+                audioOutput={audioOutput}
+                audioMuted={Boolean(audioStatus?.mutedApps?.length)}
+              />
             ))}
           </div>
         )}

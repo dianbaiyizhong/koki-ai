@@ -1,0 +1,521 @@
+{
+  "source": "https://xyq.163.com/gamemusic/",
+  "generated_at": "2026-12-26 21:16:52",
+  "stats": {
+    "categories": 5,
+    "tracks": 61,
+    "downloaded": 61,
+    "failed": 0,
+    "bytes": 59380506
+  },
+  "official_zips": [
+    {
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/boss_audio/download.zip",
+      "file": "官方打包/download.zip",
+      "size": 1897206,
+      "entries": [
+        "五行山神-土.mp3",
+        "五行山神-木.mp3",
+        "五行山神-水.mp3",
+        "五行山神-火.mp3",
+        "五行山神-金.mp3",
+        "司辰侍者.mp3",
+        "混世魔王01.mp3",
+        "混世魔王02.mp3",
+        "混世魔王03.mp3",
+        "炼丹童子.mp3",
+        "自在心猿.mp3"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "category": "门派音乐",
+      "order": 1,
+      "name": "大唐",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/mp_audio/dt.mp3",
+      "file": "门派音乐/大唐.mp3",
+      "size": 715465
+    },
+    {
+      "category": "门派音乐",
+      "order": 2,
+      "name": "地府",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/mp_audio/df.mp3",
+      "file": "门派音乐/地府.mp3",
+      "size": 830508
+    },
+    {
+      "category": "门派音乐",
+      "order": 3,
+      "name": "方寸山",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/mp_audio/fc.mp3",
+      "file": "门派音乐/方寸山.mp3",
+      "size": 963733
+    },
+    {
+      "category": "门派音乐",
+      "order": 4,
+      "name": "化生寺",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/mp_audio/hs.mp3",
+      "file": "门派音乐/化生寺.mp3",
+      "size": 789757
+    },
+    {
+      "category": "门派音乐",
+      "order": 5,
+      "name": "龙宫",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/mp_audio/lg.mp3",
+      "file": "门派音乐/龙宫.mp3",
+      "size": 780353
+    },
+    {
+      "category": "门派音乐",
+      "order": 6,
+      "name": "魔王寨",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/mp_audio/mw.mp3",
+      "file": "门派音乐/魔王寨.mp3",
+      "size": 801042
+    },
+    {
+      "category": "门派音乐",
+      "order": 7,
+      "name": "女儿村",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/mp_audio/ne.mp3",
+      "file": "门派音乐/女儿村.mp3",
+      "size": 867370
+    },
+    {
+      "category": "门派音乐",
+      "order": 8,
+      "name": "盘丝岭",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/mp_audio/ps.mp3",
+      "file": "门派音乐/盘丝岭.mp3",
+      "size": 930192
+    },
+    {
+      "category": "门派音乐",
+      "order": 9,
+      "name": "普陀山",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/mp_audio/pt.mp3",
+      "file": "门派音乐/普陀山.mp3",
+      "size": 989124
+    },
+    {
+      "category": "门派音乐",
+      "order": 10,
+      "name": "狮驼岭",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/mp_audio/stl.mp3",
+      "file": "门派音乐/狮驼岭.mp3",
+      "size": 913578
+    },
+    {
+      "category": "门派音乐",
+      "order": 11,
+      "name": "天宫",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/mp_audio/tg.mp3",
+      "file": "门派音乐/天宫.mp3",
+      "size": 899785
+    },
+    {
+      "category": "门派音乐",
+      "order": 12,
+      "name": "五庄观",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/mp_audio/wzg.mp3",
+      "file": "门派音乐/五庄观.mp3",
+      "size": 754335
+    },
+    {
+      "category": "门派音乐",
+      "order": 13,
+      "name": "天机城",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/mp_audio/tjc.mp3",
+      "file": "门派音乐/天机城.mp3",
+      "size": 4507733
+    },
+    {
+      "category": "门派音乐",
+      "order": 14,
+      "name": "女魃墓",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/mp_audio/nbm.mp3",
+      "file": "门派音乐/女魃墓.mp3",
+      "size": 3606925
+    },
+    {
+      "category": "门派音乐",
+      "order": 15,
+      "name": "花果山",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/mp_audio/hgs.mp3",
+      "file": "门派音乐/花果山.mp3",
+      "size": 6454378
+    },
+    {
+      "category": "城市音乐",
+      "order": 1,
+      "name": "傲来国",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/cs_audio/AL.mp3",
+      "file": "城市音乐/傲来国.mp3",
+      "size": 1540830
+    },
+    {
+      "category": "城市音乐",
+      "order": 2,
+      "name": "长安城",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/cs_audio/CA.mp3",
+      "file": "城市音乐/长安城.mp3",
+      "size": 1408546
+    },
+    {
+      "category": "城市音乐",
+      "order": 3,
+      "name": "长寿村",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/cs_audio/CS.mp3",
+      "file": "城市音乐/长寿村.mp3",
+      "size": 1196641
+    },
+    {
+      "category": "城市音乐",
+      "order": 4,
+      "name": "建邺城",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/cs_audio/JY.mp3",
+      "file": "城市音乐/建邺城.mp3",
+      "size": 1355883
+    },
+    {
+      "category": "练级地点音乐",
+      "order": 1,
+      "name": "北俱芦洲",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/lj_audio/BJ.mp3",
+      "file": "练级地点音乐/北俱芦洲.mp3",
+      "size": 884425
+    },
+    {
+      "category": "练级地点音乐",
+      "order": 2,
+      "name": "长寿郊外",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/lj_audio/CSJW.mp3",
+      "file": "练级地点音乐/长寿郊外.mp3",
+      "size": 785369
+    },
+    {
+      "category": "练级地点音乐",
+      "order": 3,
+      "name": "大唐国境",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/lj_audio/DTGJ.mp3",
+      "file": "练级地点音乐/大唐国境.mp3",
+      "size": 1308549
+    },
+    {
+      "category": "练级地点音乐",
+      "order": 4,
+      "name": "大唐境外",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/lj_audio/DTJW.mp3",
+      "file": "练级地点音乐/大唐境外.mp3",
+      "size": 1247109
+    },
+    {
+      "category": "练级地点音乐",
+      "order": 5,
+      "name": "大雁塔一层",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/lj_audio/DY1.mp3",
+      "file": "练级地点音乐/大雁塔一层.mp3",
+      "size": 903233
+    },
+    {
+      "category": "练级地点音乐",
+      "order": 6,
+      "name": "大雁塔二层",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/lj_audio/DY2.mp3",
+      "file": "练级地点音乐/大雁塔二层.mp3",
+      "size": 938028
+    },
+    {
+      "category": "练级地点音乐",
+      "order": 7,
+      "name": "地狱迷宫一层",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/lj_audio/DIYU1.mp3",
+      "file": "练级地点音乐/地狱迷宫一层.mp3",
+      "size": 895083
+    },
+    {
+      "category": "练级地点音乐",
+      "order": 8,
+      "name": "地狱迷宫三层",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/lj_audio/DIYU3.mp3",
+      "file": "练级地点音乐/地狱迷宫三层.mp3",
+      "size": 837091
+    },
+    {
+      "category": "练级地点音乐",
+      "order": 9,
+      "name": "东海湾",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/lj_audio/DHW.mp3",
+      "file": "练级地点音乐/东海湾.mp3",
+      "size": 693836
+    },
+    {
+      "category": "练级地点音乐",
+      "order": 10,
+      "name": "凤巢一层",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/lj_audio/FENG1.mp3",
+      "file": "练级地点音乐/凤巢一层.mp3",
+      "size": 784742
+    },
+    {
+      "category": "练级地点音乐",
+      "order": 11,
+      "name": "凤巢二层",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/lj_audio/FENG2.mp3",
+      "file": "练级地点音乐/凤巢二层.mp3",
+      "size": 889754
+    },
+    {
+      "category": "练级地点音乐",
+      "order": 12,
+      "name": "海底迷宫一层",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/lj_audio/HAI1.mp3",
+      "file": "练级地点音乐/海底迷宫一层.mp3",
+      "size": 769695
+    },
+    {
+      "category": "练级地点音乐",
+      "order": 13,
+      "name": "海底迷宫二层",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/lj_audio/HAI2.mp3",
+      "file": "练级地点音乐/海底迷宫二层.mp3",
+      "size": 810446
+    },
+    {
+      "category": "练级地点音乐",
+      "order": 14,
+      "name": "花果山",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/lj_audio/HGS.mp3",
+      "file": "练级地点音乐/花果山.mp3",
+      "size": 789757
+    },
+    {
+      "category": "练级地点音乐",
+      "order": 15,
+      "name": "江南野外",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/lj_audio/JNYW.mp3",
+      "file": "练级地点音乐/江南野外.mp3",
+      "size": 939282
+    },
+    {
+      "category": "练级地点音乐",
+      "order": 16,
+      "name": "龙窟一层",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/lj_audio/LONG1.mp3",
+      "file": "练级地点音乐/龙窟一层.mp3",
+      "size": 780980
+    },
+    {
+      "category": "练级地点音乐",
+      "order": 17,
+      "name": "龙窟二层",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/lj_audio/LONG2.mp3",
+      "file": "练级地点音乐/龙窟二层.mp3",
+      "size": 741170
+    },
+    {
+      "category": "练级地点音乐",
+      "order": 18,
+      "name": "女娲神迹",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/lj_audio/NVWA.mp3",
+      "file": "练级地点音乐/女娲神迹.mp3",
+      "size": 1162159
+    },
+    {
+      "category": "练级地点音乐",
+      "order": 19,
+      "name": "无名鬼城",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/lj_audio/GUIYU.mp3",
+      "file": "练级地点音乐/无名鬼城.mp3",
+      "size": 1475942
+    },
+    {
+      "category": "练级地点音乐",
+      "order": 20,
+      "name": "小雷音寺",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/lj_audio/LEIYIN.mp3",
+      "file": "练级地点音乐/小雷音寺.mp3",
+      "size": 768627
+    },
+    {
+      "category": "练级地点音乐",
+      "order": 21,
+      "name": "小西天",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/lj_audio/XITIAN.mp3",
+      "file": "练级地点音乐/小西天.mp3",
+      "size": 768627
+    },
+    {
+      "category": "练级地点音乐",
+      "order": 22,
+      "name": "月宫",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/lj_audio/MOON.mp3",
+      "file": "练级地点音乐/月宫.mp3",
+      "size": 849944
+    },
+    {
+      "category": "战斗音乐",
+      "order": 1,
+      "name": "比武场",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/zd_audio/bwc.mp3",
+      "file": "战斗音乐/比武场.mp3",
+      "size": 904487
+    },
+    {
+      "category": "战斗音乐",
+      "order": 2,
+      "name": "野外战场",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/zd_audio/ywzc.mp3",
+      "file": "战斗音乐/野外战场.mp3",
+      "size": 988184
+    },
+    {
+      "category": "战斗音乐",
+      "order": 3,
+      "name": "战斗1",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/zd_audio/fight1.mp3",
+      "file": "战斗音乐/战斗1.mp3",
+      "size": 707001
+    },
+    {
+      "category": "战斗音乐",
+      "order": 4,
+      "name": "战斗1-森林",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/zd_audio/fight1_sl.mp3",
+      "file": "战斗音乐/战斗1-森林.mp3",
+      "size": 749633
+    },
+    {
+      "category": "战斗音乐",
+      "order": 5,
+      "name": "战斗2",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/zd_audio/fight2.mp3",
+      "file": "战斗音乐/战斗2.mp3",
+      "size": 723615
+    },
+    {
+      "category": "战斗音乐",
+      "order": 6,
+      "name": "战斗5-草原",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/zd_audio/fight5_cy.mp3",
+      "file": "战斗音乐/战斗5-草原.mp3",
+      "size": 744618
+    },
+    {
+      "category": "战斗音乐",
+      "order": 7,
+      "name": "战斗6-城市",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/zd_audio/fight6_city.mp3",
+      "file": "战斗音乐/战斗6-城市.mp3",
+      "size": 744618
+    },
+    {
+      "category": "战斗音乐",
+      "order": 8,
+      "name": "战斗7-山地",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/zd_audio/fight7_sd.mp3",
+      "file": "战斗音乐/战斗7-山地.mp3",
+      "size": 747439
+    },
+    {
+      "category": "战斗音乐",
+      "order": 9,
+      "name": "战斗9-切磋比武",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/zd_audio/fight9.mp3",
+      "file": "战斗音乐/战斗9-切磋比武.mp3",
+      "size": 789444
+    },
+    {
+      "category": "BOSS及召唤兽配音",
+      "order": 1,
+      "name": "混世魔王01",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/boss_audio/hsmw01.mp3",
+      "file": "BOSS及召唤兽配音/混世魔王01.mp3",
+      "size": 201661
+    },
+    {
+      "category": "BOSS及召唤兽配音",
+      "order": 2,
+      "name": "混世魔王02",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/boss_audio/hsmw02.mp3",
+      "file": "BOSS及召唤兽配音/混世魔王02.mp3",
+      "size": 189181
+    },
+    {
+      "category": "BOSS及召唤兽配音",
+      "order": 3,
+      "name": "混世魔王03",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/boss_audio/hsmw03.mp3",
+      "file": "BOSS及召唤兽配音/混世魔王03.mp3",
+      "size": 172861
+    },
+    {
+      "category": "BOSS及召唤兽配音",
+      "order": 4,
+      "name": "炼丹童子",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/boss_audio/ldtz.mp3",
+      "file": "BOSS及召唤兽配音/炼丹童子.mp3",
+      "size": 85940
+    },
+    {
+      "category": "BOSS及召唤兽配音",
+      "order": 5,
+      "name": "司辰侍者",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/boss_audio/scsz.mp3",
+      "file": "BOSS及召唤兽配音/司辰侍者.mp3",
+      "size": 204928
+    },
+    {
+      "category": "BOSS及召唤兽配音",
+      "order": 6,
+      "name": "五行山神-火",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/boss_audio/wxss-h.mp3",
+      "file": "BOSS及召唤兽配音/五行山神-火.mp3",
+      "size": 177761
+    },
+    {
+      "category": "BOSS及召唤兽配音",
+      "order": 7,
+      "name": "五行山神-金",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/boss_audio/wxss-j.mp3",
+      "file": "BOSS及召唤兽配音/五行山神-金.mp3",
+      "size": 151639
+    },
+    {
+      "category": "BOSS及召唤兽配音",
+      "order": 8,
+      "name": "五行山神-木",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/boss_audio/wxss-m.mp3",
+      "file": "BOSS及召唤兽配音/五行山神-木.mp3",
+      "size": 163133
+    },
+    {
+      "category": "BOSS及召唤兽配音",
+      "order": 9,
+      "name": "五行山神-水",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/boss_audio/wxss-s.mp3",
+      "file": "BOSS及召唤兽配音/五行山神-水.mp3",
+      "size": 190300
+    },
+    {
+      "category": "BOSS及召唤兽配音",
+      "order": 10,
+      "name": "五行山神-土",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/boss_audio/wxss-t.mp3",
+      "file": "BOSS及召唤兽配音/五行山神-土.mp3",
+      "size": 190300
+    },
+    {
+      "category": "BOSS及召唤兽配音",
+      "order": 11,
+      "name": "自在心猿",
+      "url": "https://xyq.res.netease.com/pc/zt/20230425174459/data/boss_audio/zzxy.mp3",
+      "file": "BOSS及召唤兽配音/自在心猿.mp3",
+      "size": 223737
+    }
+  ]
+}
